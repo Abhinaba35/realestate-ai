@@ -1,0 +1,31 @@
+name,city,lat,lng,price_trend,rental_yield,infrastructure_score,demand_score,listing_density
+Whitefield,Bangalore,12.9698,77.7499,8.5,6.2,9.1,8.3,7.2
+Sarjapur Road,Bangalore,12.9010,77.6945,7.8,5.9,8.4,7.6,6.8
+Electronic City,Bangalore,12.8399,77.6770,7.2,6.8,8.9,7.1,6.2
+Hebbal,Bangalore,13.0358,77.5970,8.1,5.5,7.8,7.9,5.9
+Koramangala,Bangalore,12.9352,77.6245,6.5,7.2,9.5,9.1,8.4
+HSR Layout,Bangalore,12.9116,77.6389,7.0,6.9,8.8,8.5,7.6
+Indiranagar,Bangalore,12.9784,77.6408,6.2,7.5,9.2,9.3,8.9
+Yelahanka,Bangalore,13.1005,77.5963,9.2,5.1,7.2,6.8,4.5
+Devanahalli,Bangalore,13.2474,77.7152,9.8,4.8,6.9,6.2,3.8
+Hennur,Bangalore,13.0436,77.6440,8.8,5.4,7.5,7.2,5.1
+Bandra West,Mumbai,19.0596,72.8295,5.2,4.1,9.8,9.6,9.2
+Andheri East,Mumbai,19.1136,72.8697,7.1,6.4,8.9,8.2,7.8
+Powai,Mumbai,19.1176,72.9060,6.8,5.8,9.1,8.7,7.2
+Navi Mumbai,Mumbai,19.0330,73.0297,8.9,6.9,8.2,7.5,6.1
+Thane West,Mumbai,19.2183,72.9781,8.2,6.5,7.8,7.1,6.5
+Gurgaon Sector 54,Delhi NCR,28.4421,77.0956,7.5,5.2,8.6,8.1,6.9
+Noida Sector 62,Delhi NCR,28.6272,77.3699,8.1,6.1,8.1,7.8,6.4
+Dwarka Sector 21,Delhi NCR,28.5523,77.0588,7.9,5.8,8.9,7.5,6.1
+Faridabad Neharpar,Delhi NCR,28.3975,77.3145,9.1,6.8,7.2,6.9,5.2
+Sohna Road,Delhi NCR,28.3864,77.0361,8.8,6.2,7.5,7.2,5.5
+Banjara Hills,Hyderabad,17.4156,78.4347,6.8,5.9,9.2,8.8,7.9
+Hitec City,Hyderabad,17.4435,78.3772,7.5,6.4,9.5,9.1,8.2
+Gachibowli,Hyderabad,17.4401,78.3489,7.8,6.6,9.3,8.9,7.8
+Kondapur,Hyderabad,17.4601,78.3615,8.2,6.1,8.8,8.5,7.1
+Manikonda,Hyderabad,17.4062,78.3857,8.9,6.8,8.2,8.1,6.5
+Adyar,Chennai,13.0012,80.2565,6.5,5.8,9.1,8.6,7.8
+Sholinganallur,Chennai,12.9010,80.2279,8.1,6.5,8.5,8.2,6.8
+Perungudi,Chennai,12.9659,80.2399,7.8,6.2,8.8,7.9,6.5
+Kelambakkam,Chennai,12.7887,80.2180,9.2,6.9,7.5,7.1,5.2
+OMR Thoraipakkam,Chennai,12.9387,80.2313,8.5,6.4,8.6,8.3,6.9
