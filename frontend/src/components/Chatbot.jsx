@@ -5,13 +5,15 @@ const SYSTEM_CONTEXT = `You are GeoBot, an expert real estate investment advisor
 You help investors understand growth predictions, interpret ML scores, and make informed decisions.
 Be concise, data-driven, and actionable. When users ask about specific areas, reference factors like 
 infrastructure development, price trends, rental yields, and demand dynamics.`
+const GEMINI_API_KEY = import.meta.env.VITE_GEMINI_API_KEY
+const GEMINI_MODEL = import.meta.env.VITE_GEMINI_MODEL || 'gemini-2.0-flash'
 
 export default function Chatbot() {
   const [open, setOpen] = useState(false)
   const [messages, setMessages] = useState([
     {
       role: 'assistant',
-      content: '👋 Hi! I\'m GeoBot, your AI investment advisor. Ask me about real estate markets, growth scores, or investment strategies!'
+      content: 'Hi! I\'m GeoBot, your AI investment advisor. Ask me about real estate markets, growth scores, or investment strategies!'
     }
   ])
   const [input, setInput] = useState('')
@@ -30,27 +32,45 @@ export default function Chatbot() {
     setLoading(true)
 
     try {
-      const response = await fetch('https://api.anthropic.com/v1/messages', {
+      if (!GEMINI_API_KEY) {
+        throw new Error('GeoBot is not configured. Set VITE_GEMINI_API_KEY in frontend/.env.')
+      }
+
+      const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${GEMINI_API_KEY}`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+        },
         body: JSON.stringify({
-          model: 'claude-sonnet-4-20250514',
-          max_tokens: 1000,
-          system: SYSTEM_CONTEXT,
-          messages: [...messages, userMsg].map(m => ({
-            role: m.role,
-            content: m.content,
-          })),
+          systemInstruction: {
+            parts: [{ text: SYSTEM_CONTEXT }],
+          },
+          contents: [...messages, userMsg]
+            .filter(m => m.role !== 'assistant' || m.content !== 'Hi! I\'m GeoBot, your AI investment advisor. Ask me about real estate markets, growth scores, or investment strategies!')
+            .map(m => ({
+              role: m.role === 'user' ? 'user' : 'model',
+              parts: [{ text: m.content }],
+            })),
+          generationConfig: {
+            maxOutputTokens: 700,
+            temperature: 0.6,
+          },
         }),
       })
 
+      if (!response.ok) {
+        const errorBody = await response.json().catch(() => ({}))
+        const apiError = errorBody?.error?.message || `API error (${response.status})`
+        throw new Error(apiError)
+      }
+
       const data = await response.json()
-      const reply = data.content?.[0]?.text || 'Sorry, I couldn\'t process that. Please try again.'
+      const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || 'Sorry, I couldn\'t process that. Please try again.'
       setMessages(prev => [...prev, { role: 'assistant', content: reply }])
     } catch (err) {
       setMessages(prev => [...prev, {
         role: 'assistant',
-        content: 'I\'m having trouble connecting right now. Please check your API configuration and try again.'
+        content: err.message || 'I\'m having trouble connecting right now. Please check your API configuration and try again.'
       }])
     } finally {
       setLoading(false)

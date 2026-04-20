@@ -22,6 +22,13 @@ const parseCSV = (filePath) => {
             city: row.city?.trim(),
             lat: parseFloat(row.lat || row.latitude),
             lng: parseFloat(row.lng || row.longitude),
+            location: {
+              type: 'Point',
+              coordinates: [
+                parseFloat(row.lng || row.longitude),
+                parseFloat(row.lat || row.latitude),
+              ],
+            },
             price_trend: parseFloat(row.price_trend),
             rental_yield: parseFloat(row.rental_yield),
             infrastructure_score: parseFloat(row.infrastructure_score),
@@ -35,9 +42,16 @@ const parseCSV = (filePath) => {
             'price_trend', 'rental_yield', 'infrastructure_score',
             'demand_score', 'listing_density'];
 
-          const missingFields = requiredFields.filter(
-            (f) => area[f] === undefined || area[f] === null || isNaN(area[f]) || area[f] === ''
+          const stringFields = ['name', 'city'];
+          const numericFields = requiredFields.filter((f) => !stringFields.includes(f));
+
+          const missingStringFields = stringFields.filter(
+            (f) => area[f] === undefined || area[f] === null || area[f] === ''
           );
+          const missingNumericFields = numericFields.filter(
+            (f) => area[f] === undefined || area[f] === null || Number.isNaN(area[f])
+          );
+          const missingFields = [...missingStringFields, ...missingNumericFields];
 
           if (missingFields.length > 0) {
             errors.push({ row: area.name || 'unknown', missing: missingFields });

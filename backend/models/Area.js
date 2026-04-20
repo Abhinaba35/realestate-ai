@@ -129,15 +129,20 @@ AreaSchema.virtual('coordinates').get(function () {
 });
 
 /**
- * Pre-save hook: sync location GeoJSON from lat/lng
+ * Pre-validate hook: sync location GeoJSON from lat/lng
+ * Must run before validation because location.coordinates is required.
  */
-AreaSchema.pre('save', function (next) {
-  if (this.lat && this.lng) {
+AreaSchema.pre('validate', function (next) {
+  const hasNumericCoords =
+    Number.isFinite(this.lat) && Number.isFinite(this.lng);
+
+  if (hasNumericCoords) {
     this.location = {
       type: 'Point',
       coordinates: [this.lng, this.lat], // GeoJSON: [longitude, latitude]
     };
   }
+
   next();
 });
 
